@@ -59,7 +59,7 @@ export default function LeadershipPhilosophy() {
         {
             metric: "50%",
             description: "Team velocity increase",
-            detail: "Through process optimization and code contracts",
+            detail: "Over our previous standard pace, through process optimization and code contracts",
         },
         {
             metric: "60%",

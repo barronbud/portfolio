@@ -25,7 +25,7 @@ export default function CaseStudies() {
             results: [
                 {
                     metric: "50%",
-                    description: "Increase in team velocity",
+                    description: "Increase in team velocity over our previous standard pace",
                     icon: TrendingUp,
                 },
                 {
@@ -34,7 +34,7 @@ export default function CaseStudies() {
                     icon: CheckCircle,
                 },
             ],
-            technologies: ["Node.js", "React", "TypeScript"],
+            technologies: ["Django", "React"],
             image: "/images/projects/agile-process-iterative-execution.png",
             link: "/projects/tackling-complex-rewrite-with-process-changes",
             color: "blue" as ColorVariant,
@@ -42,18 +42,18 @@ export default function CaseStudies() {
         {
             id: "ai-operating-system",
             title: "Building an AI Operating System for Program Management",
-            subtitle: "11 Interconnected Agentic Skills, Not 11 Scripts",
+            subtitle: "17 Interconnected Agentic Skills, Not 17 Scripts",
             company: "Operational Technology (OT) SaaS",
             duration: "Ongoing",
             teamSize: "Solo build",
             challenge:
                 "Six concurrent projects. Three to five active repos. And a status update that ate one to two hours every week just to reconstruct what actually happened from GitHub, Jira, and half-remembered Slack threads. None of it was hard, exactly. It was just expensive, and expensive doesn't scale by working nights.",
             solution: [
-                "Designed 11 agentic skills as one connected system on Claude Code—not eleven standalone scripts. **/project-setup** writes the config every other skill reads",
+                "Designed 17 agentic skills as one connected system on Claude Code—not seventeen standalone scripts. **/project-setup** writes the config every other skill reads",
                 "Gave **/create-ticket** a hard rule: never fabricate a missing field. An empty acceptance-criteria section beats a padded one—the same standard I'd hold a PR against",
-                "Built **/observability-audit** look for monitoring gaps. Included a guardrail to diff against its own last run—changed repos get a full re-audit, untouched ones carry forward at zero cost",
+                "Built **/observability-audit** to look for monitoring gaps. Included a guardrail to diff against its own last run—changed repos get a full re-audit, untouched ones carry forward at zero cost",
                 "The audit skill started inventing findings that sounded right and weren't. So I built **/validate-audit**—a second skill whose only job is catching the first one lying before anything reaches a dev team",
-                "Chained dedicated **/research** skill directly into **/scope**, so a vague 'how would we do X' turns into appropriately sized work items. Supports detail level from 10,000 feet to ready-to-assign tasks.",
+                "Chained a dedicated **/research** skill directly into **/scope**, so a vague 'how would we do X' turns into appropriately sized work items. Supports detail level from 10,000 feet to ready-to-assign tasks.",
             ],
             results: [
                 {
@@ -127,7 +127,7 @@ export default function CaseStudies() {
             solution: [
                 "Mentored junior developer through AI/ML integration challenges",
                 "Integrated with Azure Machine Learning for path recommendations",
-                "Developed TypeScript-based application of personalized learning",
+                "Developed a TypeScript-based application for personalized learning",
                 "Created adaptive learning system based on user performance",
                 "Established code review practices and knowledge sharing sessions",
             ],
@@ -242,7 +242,7 @@ export default function CaseStudies() {
                                     <TrendingUp className="w-5 h-5 text-green-500" />
                                     Results & Impact
                                 </h5>
-                                <div className="flex gap-10">
+                                <div className="flex flex-col sm:flex-row gap-4 lg:gap-10">
                                     {study.results.map((result, idx) => {
                                         const Icon = result.icon;
                                         return (
