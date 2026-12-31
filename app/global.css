@@ -32,6 +32,8 @@
 html {
     min-width: 360px;
     scroll-behavior: smooth;
+    /* Clear the sticky nav when scrolling to a page or section */
+    scroll-padding-top: 7rem;
 }
 
 /* Section spacing and dividers */
@@ -166,6 +168,11 @@ html {
     }
 }
 
+/* Size the hidden heading links against their heading, not the page */
+.prose :is(h1, h2, h3, h4, h5, h6) {
+    position: relative;
+}
+
 .prose .anchor {
     @apply absolute invisible no-underline;
 
@@ -218,6 +225,15 @@ html {
 
 .prose {
     letter-spacing: normal;
+}
+
+/* Keep text at a readable width. Diagrams, card grids, and code can use the full column. */
+.prose > :not(div, pre) {
+    max-width: 44rem;
+}
+
+.prose-centered > :not(div, pre) {
+    margin-inline: auto;
 }
 
 .prose p {

@@ -36,7 +36,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" className={cn("dark text-black bg-gray-50 dark:text-white dark:bg-gray-900", inter.variable)}>
+        <html
+            lang="en"
+            data-scroll-behavior="smooth"
+            className={cn("dark text-black bg-gray-50 dark:text-white dark:bg-gray-900", inter.variable)}
+        >
             <body className="antialiased bg-gray-50 dark:bg-gray-900">
                 <Navbar />
                 <main className="max-w-7xl mx-auto px-4 lg:px-6">

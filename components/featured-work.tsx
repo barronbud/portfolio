@@ -22,7 +22,7 @@ const FEATURED = [
 
 export default function FeaturedWork() {
     return (
-        <section id="work" className="scroll-mt-28">
+        <section id="work">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 mb-8">
                 <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Featured work</h2>
                 <div className="flex gap-6 font-medium text-blue-600 dark:text-blue-400">

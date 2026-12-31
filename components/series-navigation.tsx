@@ -30,7 +30,7 @@ export function SeriesNavigation({
     if (!prevPost && !nextPost) return null;
 
     return (
-        <nav className="flex flex-col space-y-4 my-8 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+        <nav className="max-w-[44rem] flex flex-col space-y-4 my-8 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
             <h2 className="text-lg font-semibold">How I Hire Series</h2>
             <div className="flex flex-col space-y-2">
                 {seriesPosts.map((post, index) => (
