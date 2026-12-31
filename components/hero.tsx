@@ -36,8 +36,8 @@ export default function Hero() {
                     Engineering manager for teams learning to build with AI.
                 </p>
                 <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-                    I&apos;ve led up to 13 engineers across four teams. Now I build agent workflows with one rule: AI
-                    builds, a human decides.
+                    AI is confident, but dumb. That&apos;s why great teams still matter. I help engineers ship faster
+                    with it and keep their judgment sharp. AI builds, a human decides.
                 </p>
 
                 {/* Actions */}
