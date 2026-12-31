@@ -2,9 +2,17 @@
 
 import Recommendation from "./recommendation";
 import { MessageSquareQuote } from "lucide-react";
-import { useMemo } from "react";
 
+// Display order: the first is featured, the next two fill the grid
 const ALL_RECOMMENDATIONS = [
+        {
+            name: "Brian Sweatt",
+            title: "CTO @ Bitcoin Depot",
+            link: "https://www.linkedin.com/in/bsweatt",
+            content: [
+                "Given the opportunity I would jump at the chance to work with Jeff again, in any capacity. He is an engineering leader I trust completely to be empathetic, build a great team, culture, and product, as well as get the most out of the people he works with, myself included.",
+            ],
+        },
         {
             name: "Anthony Bull",
             title: "Director of Engineering @ Rad AI",
@@ -15,11 +23,12 @@ const ALL_RECOMMENDATIONS = [
             ],
         },
         {
-            name: "Brian Sweatt",
-            title: "CTO @ BitCoin Depot",
-            link: "https://www.linkedin.com/in/bsweatt",
+            name: "Adam Jaffe Back",
+            title: "Engineering Manager @ Routable",
+            link: "https://www.linkedin.com/in/adamjaffeback",
             content: [
-                "Given the opportunity I would jump at the chance to work with Jeff again, in any capacity. He is an engineering leader I trust completely to be empathetic, build a great team, culture, and product, as well as get the most out of the people he works with, myself included.",
+                "Jeffrey is a fantastic engineering manager who was entrusted with leading some of the biggest projects at Routable. His ability to become a subject matter expert in any domain is exemplary.",
+                'What I love the most about Jeffrey, personally, is his ability to ask the "big questions" to ensure that the company is meeting their strategic objectives with our engineering resources.',
             ],
         },
         {
@@ -28,15 +37,6 @@ const ALL_RECOMMENDATIONS = [
             link: "https://www.linkedin.com/in/tiffany-lottering-06750a1a",
             content: [
                 "Jeffrey has this unique combo of tech expertise and strategic thinking that made our collaboration between engineering and design seamless. He created an inclusive work environment where we freely shared ideas and worked together to deliver innovative, user-centered solutions.",
-            ],
-        },
-        {
-            name: "Adam Jaffe Back",
-            title: "Enginering Manager @ Routable",
-            link: "https://www.linkedin.com/in/adamjaffeback",
-            content: [
-                "Jeffrey is a fantastic engineering manager who was entrusted with leading some of the biggest projects at Routable. His ability to become a subject matter expert in any domain is exemplary.",
-                'What I love the most about Jeffrey, personally, is his ability to ask the "big questions" to ensure that the company is meeting their strategic objectives with our engineering resources.',
             ],
         },
         {
@@ -50,18 +50,8 @@ const ALL_RECOMMENDATIONS = [
         },
     ];
 
-// Deterministic selection: first 3 when sorted by name (stable, pure)
-function pickThree(
-    items: typeof ALL_RECOMMENDATIONS
-): typeof ALL_RECOMMENDATIONS {
-    return [...items].sort((a, b) => a.name.localeCompare(b.name)).slice(0, 3);
-}
-
 export default function Recommendations() {
-    const recommendations = useMemo(
-        () => pickThree(ALL_RECOMMENDATIONS),
-        []
-    );
+    const recommendations = ALL_RECOMMENDATIONS.slice(0, 3);
 
     return (
         <div className="mb-12">

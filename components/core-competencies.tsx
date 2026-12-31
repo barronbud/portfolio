@@ -7,7 +7,7 @@ export default function CoreCompetencies() {
             icon: TrendingUp,
             title: "Getting Stalled Teams Moving",
             description:
-                "I took over a platform rewrite that had stalled twice before. By switching from Scrum to Kanban, implementing non-blocking processes, and rebuilding team confidence, we achieved 50% velocity increase in 6 months.",
+                "I took over a platform rewrite that had stalled twice before. By switching from Scrum to Kanban, implementing non-blocking processes, and rebuilding team confidence, we achieved a 50% velocity increase over our previous standard pace in 6 months.",
             color: "green" as ColorVariant,
         },
         {

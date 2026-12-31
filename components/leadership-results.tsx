@@ -13,6 +13,7 @@ export default function LeadershipResults() {
                 "Switched from Scrum to Kanban for better flow",
                 "Used API stubs so teams could work in parallel",
                 "Weekly goal-setting kept everyone aligned",
+                "Velocity measured against our previous standard pace",
             ],
             company: "Routable (YC '17)",
             timeframe: "6 months",

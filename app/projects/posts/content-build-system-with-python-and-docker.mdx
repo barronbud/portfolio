@@ -12,7 +12,7 @@ useImage: "false"
 
 I was approached by a technology company specializing in training and certification software to help them create a content build system for their product. Their web application uses a standardized XML format called [DITA](https://www.dita.org/) (Darwin Information Typing Architecture), as well as leveraging a custom markup language to generate dynamic content.
 
-Their goal was to publish a web accessible content preview, both for topics, images, and test items, before submitting the content for final use within the web application. This content preview would allow content developers to iterate on content without requiring in-house software developer support.
+Their goal was to publish a web-accessible content preview for topics, images, and test items, before submitting the content for final use within the web application. This content preview would allow content developers to iterate on content without requiring in-house software developer support.
 
 ### Key Criteria for Success
 
@@ -26,7 +26,7 @@ Their goal was to publish a web accessible content preview, both for topics, ima
 
 ## The Solution
 
-I developed an end-to-end solution using modular Python scripts, a Dockerized [Bottle.py](https://bottlepy.org/) API server, and Jenkins jobs for building and deploying the static site. In addition, I created a custom vanilla Javascript library to power interactive elements like accordions and communication with the backend API to trigger builds and check build status.
+I developed an end-to-end solution using modular Python scripts, a Dockerized [Bottle.py](https://bottlepy.org/) API server, and Jenkins jobs for building and deploying the static site. In addition, I created a custom vanilla JavaScript library to power interactive elements like accordions and communication with the backend API to trigger builds and check build status.
 
 ### Workflow
 

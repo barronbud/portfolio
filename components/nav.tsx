@@ -9,7 +9,7 @@ export function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     return (
-        <aside className="sticky top-0 z-50 bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200/20 dark:border-gray-700/20 -mx-4 px-4 mb-8">
+        <aside className="sticky top-0 z-50 bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200/20 dark:border-gray-700/20 px-4 mb-8">
             <div className="max-w-7xl mx-auto">
                 <nav className="flex items-center justify-evenly py-4">
                     {/* Desktop Navigation */}
@@ -25,6 +25,10 @@ export function Navbar() {
 
                     {/* Mobile Menu Button */}
                     <button
+                        type="button"
+                        aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isMenuOpen}
+                        aria-controls="mobile-menu"
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         className="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
                     >
@@ -38,9 +42,9 @@ export function Navbar() {
 
                 {/* Mobile Navigation Menu */}
                 {isMenuOpen && (
-                    <div className="md:hidden border-t border-gray-200 dark:border-gray-700 py-4">
+                    <div id="mobile-menu" className="md:hidden border-t border-gray-200 dark:border-gray-700 py-4">
                         <div className="flex flex-col space-y-2">
-                            <NavList />
+                            <NavList onNavigate={() => setIsMenuOpen(false)} />
 
                             <div onClick={() => setIsMenuOpen(false)}>
                                 <ResumeButton
