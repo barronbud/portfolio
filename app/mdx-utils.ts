@@ -5,7 +5,8 @@ import { sortPostsByDate } from "@/lib/date-utils";
 type Metadata = {
     title: string;
     publishedAt: string;
-    summary: string;
+    summary?: string;
+    description?: string;
     image?: string;
     type: string;
     promoted?: string;

@@ -95,9 +95,9 @@ export default function HiringInnovation() {
     return (
         <div className="mb-16">
             <div className="text-center mb-12">
-                <h3 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
                     How I Approach Hiring
-                </h3>
+                </h1>
                 <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
                     Technical hiring can be better. Here&apos;s how I make it
                     more human, practical, and transparent for everyone
@@ -125,9 +125,9 @@ export default function HiringInnovation() {
                                     />
                                 </div>
                                 <div>
-                                    <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                                    <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
                                         {principle.title}
-                                    </h4>
+                                    </h2>
                                     <p className="text-gray-600 dark:text-gray-400 mb-4">
                                         {principle.description}
                                     </p>
@@ -135,9 +135,9 @@ export default function HiringInnovation() {
                             </div>
 
                             <div className="space-y-3 mb-6">
-                                <h5 className="text-sm font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                                <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                                     Key Benefits
-                                </h5>
+                                </h3>
                                 {principle.benefits.map((benefit, idx) => (
                                     <div
                                         key={idx}
@@ -166,9 +166,9 @@ export default function HiringInnovation() {
             {/* Hiring Results */}
             <div className="bg-gradient-to-r from-gray-50 to-blue-50 dark:from-gray-900 dark:to-blue-900/20 rounded-3xl p-8 border border-gray-200 dark:border-gray-700">
                 <div className="text-center mb-8">
-                    <h4 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
                         Hiring Results
-                    </h4>
+                    </h2>
                     <p className="text-gray-600 dark:text-gray-400">
                         Measurable improvements in hiring quality, efficiency,
                         and candidate experience

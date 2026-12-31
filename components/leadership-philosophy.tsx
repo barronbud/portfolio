@@ -76,9 +76,9 @@ export default function LeadershipPhilosophy() {
     return (
         <div className="mb-16">
             <div className="text-center mb-12">
-                <h3 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
                     How I Lead Engineering Teams
-                </h3>
+                </h1>
                 <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
                     My approach to building teams that deliver great software while growing as engineers and people
                 </p>
@@ -87,7 +87,7 @@ export default function LeadershipPhilosophy() {
             {/* Core Philosophy */}
             <div className="mb-16 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-blue-900/20 dark:via-indigo-900/20 dark:to-purple-900/20 p-8 rounded-2xl border border-blue-200 dark:border-blue-800">
                 <div className="text-center mb-8">
-                    <h4 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{corePhilosophy.title}</h4>
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{corePhilosophy.title}</h2>
                     <p className="text-lg text-gray-700 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed">
                         {corePhilosophy.description}
                     </p>
@@ -108,7 +108,7 @@ export default function LeadershipPhilosophy() {
                                 >
                                     <Icon className={`w-6 h-6 ${colors.icon}`} />
                                 </div>
-                                <h5 className="font-bold text-gray-900 dark:text-white mb-2">{principle.title}</h5>
+                                <h3 className="font-bold text-gray-900 dark:text-white mb-2">{principle.title}</h3>
                                 <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                                     {principle.description}
                                 </p>
@@ -121,9 +121,9 @@ export default function LeadershipPhilosophy() {
             {/* Technical Leadership Principles */}
             <div className="mb-16">
                 <div className="text-center mb-8">
-                    <h4 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
                         My Technical Leadership Principles
-                    </h4>
+                    </h2>
                     <p className="text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
                         How I make technology decisions that support both business goals and team happiness
                     </p>
@@ -144,7 +144,7 @@ export default function LeadershipPhilosophy() {
                                 >
                                     <Icon className={`w-6 h-6 ${colors.icon}`} />
                                 </div>
-                                <h5 className="font-bold text-gray-900 dark:text-white mb-2">{principle.title}</h5>
+                                <h3 className="font-bold text-gray-900 dark:text-white mb-2">{principle.title}</h3>
                                 <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                                     {principle.description}
                                 </p>
@@ -156,9 +156,9 @@ export default function LeadershipPhilosophy() {
                 {/* Key Achievements */}
                 <div className="bg-gradient-to-r from-gray-50 to-blue-50 dark:from-gray-900 dark:to-blue-900/20 rounded-2xl p-8 border border-gray-200 dark:border-gray-700">
                     <div className="text-center mb-6">
-                        <h5 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
                             Measurable Technical Impact
-                        </h5>
+                        </h3>
                         <p className="text-gray-600 dark:text-gray-400">
                             Results from combining leadership and technical excellence
                         </p>

@@ -153,7 +153,7 @@ export default function CaseStudies() {
     return (
         <div className="mb-16">
             <div className="text-center mb-12">
-                <h3 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Case Studies</h3>
+                <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Case Studies</h1>
                 <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
                     Real-world examples of how I&apos;ve transformed teams and delivered exceptional results across
                     diverse technical challenges
@@ -182,9 +182,9 @@ export default function CaseStudies() {
                                             {study.company}
                                         </span>
                                     </div>
-                                    <h4 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                                    <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-2">
                                         {study.title}
-                                    </h4>
+                                    </h2>
                                     <p className={`text-lg font-medium ${colors.icon} mb-4`}>{study.subtitle}</p>
                                     <div className="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-400">
                                         <span>📅 {study.duration}</span>
@@ -209,10 +209,10 @@ export default function CaseStudies() {
 
                             {/* Challenge */}
                             <div className="mb-8">
-                                <h5 className="text-lg font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+                                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
                                     <Target className="w-5 h-5 text-red-500" />
                                     Challenge
-                                </h5>
+                                </h3>
                                 <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
                                     <Markdown options={{ forceInline: true }}>{study.challenge}</Markdown>
                                 </p>
@@ -220,10 +220,10 @@ export default function CaseStudies() {
 
                             {/* Solution */}
                             <div className="mb-8">
-                                <h5 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                                     <Code className="w-5 h-5 text-blue-500" />
                                     Solution & Approach
-                                </h5>
+                                </h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {study.solution.map((item, idx) => (
                                         <div key={idx} className="flex items-start gap-3">
@@ -238,10 +238,10 @@ export default function CaseStudies() {
 
                             {/* Results */}
                             <div className="mb-8">
-                                <h5 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                                     <TrendingUp className="w-5 h-5 text-green-500" />
                                     Results & Impact
-                                </h5>
+                                </h3>
                                 <div className="flex flex-col sm:flex-row gap-4 lg:gap-10">
                                     {study.results.map((result, idx) => {
                                         const Icon = result.icon;
@@ -295,9 +295,9 @@ export default function CaseStudies() {
             {/* Bottom CTA */}
             <div className="mt-16 text-center">
                 <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl p-8 border border-blue-200 dark:border-blue-800">
-                    <h4 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
                         Ready to Tackle Your Next Challenge?
-                    </h4>
+                    </h2>
                     <p className="text-lg text-gray-600 dark:text-gray-400 mb-6 max-w-2xl mx-auto">
                         Let&apos;s discuss how these proven methodologies and leadership approaches can drive success
                         for your engineering team.
