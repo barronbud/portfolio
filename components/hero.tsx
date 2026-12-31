@@ -1,110 +1,85 @@
 import Image from "next/image";
+import Link from "next/link";
 import { SocialIcon } from "react-social-icons";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
+
+const STATS = [
+    { metric: "13 engineers", label: "Led across 4 teams at CourseKey" },
+    { metric: "50% faster", label: "Than our previous pace at Routable" },
+    { metric: "3–5 hours", label: "Saved every week by my 17-skill AI toolkit" },
+];
 
 export default function Hero() {
     return (
-        <div className="relative">
-            {/* Hero Section */}
-            <div className="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-blue-900/20 dark:to-indigo-900/20 rounded-3xl p-8 lg:p-12 mb-16 overflow-hidden relative">
-                {/* Subtle Background Pattern */}
-                <div className="absolute inset-0 opacity-5">
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-indigo-600 transform rotate-12 scale-150"></div>
-                </div>
-
-                <div className="relative flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12">
-                    {/* Profile Image */}
-                    <div className="flex-shrink-0 relative">
-                        <div className="relative">
-                            <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl blur-lg opacity-30"></div>
-                            <Image
-                                src="/images/profile-pic.png"
-                                width={240}
-                                height={240}
-                                alt="Jeffrey Barron profile picture"
-                                className="relative rounded-3xl shadow-2xl ring-4 ring-white/50 dark:ring-gray-800/50"
-                                priority
-                            />
-                            {/* Status Indicator */}
-                            <div className="absolute -bottom-2 -right-2 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg flex items-center gap-1">
-                                <div className="w-2 h-2 bg-white rounded-full"></div>
-                                Available
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Hero Content */}
-                    <div className="flex-1 text-center lg:text-left">
-                        <div className="mb-6">
-                            <h1 className="text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 dark:text-white mb-4 text-shadow">
-                                Jeffrey Barron
-                            </h1>
-                            <h2 className="text-2xl lg:text-3xl gradient-text font-semibold mb-6">
-                                Engineering Leader
-                            </h2>
-                        </div>
-
-                        {/* Value Proposition */}
-                        <div className="mb-8">
-                            <p className="text-xl lg:text-2xl text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
-                                I build high-performing full-stack engineering teams that deliver exceptional results
-                                through collaboration, ownership, and shipping fast.
-                            </p>
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-                                <div className="bg-white/50 dark:bg-gray-800/50 rounded-lg p-4">
-                                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">3+ Years</div>
-                                    <div className="text-sm text-gray-600 dark:text-gray-400">Leading Remote Teams</div>
-                                </div>
-                                <div className="bg-white/50 dark:bg-gray-800/50 rounded-lg p-4">
-                                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                                        20+ Engineers
-                                    </div>
-                                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                                        Successfully Mentored
-                                    </div>
-                                </div>
-                                <div className="bg-white/50 dark:bg-gray-800/50 rounded-lg p-4">
-                                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                                        50% Faster
-                                    </div>
-                                    <div className="text-sm text-gray-600 dark:text-gray-400">Than Our Previous Pace</div>
-                                </div>
-                                <div className="bg-white/50 dark:bg-gray-800/50 rounded-lg p-4">
-                                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                                        11+ Skills
-                                    </div>
-                                    <div className="text-sm text-gray-600 dark:text-gray-400">Powers an Agentic Toolkit</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Primary CTA */}
-                        <div className="flex justify-center lg:justify-start mb-8">
-                            <a
-                                href="mailto:me@jeffreybarron.dev"
-                                className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
-                            >
-                                Let&apos;s Chat
-                                <ArrowRight className="w-5 h-5" />
-                            </a>
-                        </div>
-
-                        {/* Social Links */}
-                        <div className="flex justify-center lg:justify-start gap-4">
-                            <SocialIcon
-                                url="https://www.linkedin.com/in/jeffreyabarron/"
-                                style={{ height: 48, width: 48 }}
-                                className="hover:opacity-80 transition-opacity duration-200"
-                            />
-                            <SocialIcon
-                                url="https://github.com/barronbud"
-                                style={{ height: 48, width: 48 }}
-                                className="hover:opacity-80 transition-opacity duration-200"
-                            />
-                        </div>
-                    </div>
+        <section className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12 lg:py-8">
+            {/* Profile Image */}
+            <div className="flex-shrink-0 relative">
+                <Image
+                    src="/images/profile-pic.png"
+                    width={240}
+                    height={240}
+                    alt="Jeffrey Barron"
+                    className="rounded-3xl"
+                    loading="eager"
+                    fetchPriority="high"
+                />
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-green-700 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                    <span className="w-2 h-2 bg-white rounded-full" aria-hidden="true" />
+                    Open to EM roles
                 </div>
             </div>
-        </div>
+
+            {/* Hero Content */}
+            <div className="flex-1 text-center lg:text-left">
+                <h1 className="text-xl font-semibold text-blue-600 dark:text-blue-400 mb-3">Jeffrey Barron</h1>
+                <p className="text-4xl lg:text-5xl font-bold tracking-tight text-balance text-gray-900 dark:text-white mb-6">
+                    Engineering manager for teams learning to build with AI.
+                </p>
+                <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                    I&apos;ve led up to 13 engineers across four teams. Now I build agent workflows with one rule: AI
+                    builds, a human decides.
+                </p>
+
+                {/* Actions */}
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10">
+                    <Link
+                        href="#work"
+                        className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold transition-colors focus-ring"
+                    >
+                        See my work
+                        <ArrowRight className="w-5 h-5" />
+                    </Link>
+                    <a
+                        href="mailto:me@jeffreybarron.dev"
+                        className="inline-flex items-center gap-2 border border-gray-300 dark:border-gray-600 hover:border-blue-500 dark:hover:border-blue-400 text-gray-900 dark:text-white px-6 py-3 rounded-xl font-semibold transition-colors focus-ring"
+                    >
+                        <Mail className="w-5 h-5" />
+                        Email me
+                    </a>
+                    <div className="flex gap-3">
+                        <SocialIcon
+                            url="https://www.linkedin.com/in/jeffreyabarron/"
+                            style={{ height: 44, width: 44 }}
+                            className="hover:opacity-80 transition-opacity"
+                        />
+                        <SocialIcon
+                            url="https://github.com/barronbud"
+                            style={{ height: 44, width: 44 }}
+                            className="hover:opacity-80 transition-opacity"
+                        />
+                    </div>
+                </div>
+
+                {/* Stats */}
+                <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-gray-200 dark:border-gray-700 pt-8">
+                    {STATS.map(({ metric, label }) => (
+                        <div key={metric} className="flex flex-col-reverse justify-end">
+                            <dt className="text-sm text-gray-600 dark:text-gray-400">{label}</dt>
+                            <dd className="text-2xl font-bold text-gray-900 dark:text-white mb-1">{metric}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
+        </section>
     );
 }

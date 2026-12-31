@@ -54,17 +54,11 @@ export default function Recommendations() {
     const recommendations = ALL_RECOMMENDATIONS.slice(0, 3);
 
     return (
-        <div className="mb-12">
+        <section>
             {/* Section Header */}
-            <div className="text-center mb-8">
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                    Leadership Testimonials
-                </h3>
-                <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                    What senior leaders and colleagues say about working with
-                    Jeffrey
-                </p>
-            </div>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">
+                What it&apos;s like to work with me
+            </h2>
 
             {/* Featured Recommendation (remove first recommendation from array) */}
             <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-8 rounded-2xl border border-blue-200 dark:border-blue-800 mb-8">
@@ -109,6 +103,6 @@ export default function Recommendations() {
                         </div>
                     ))}
             </div>
-        </div>
+        </section>
     );
 }

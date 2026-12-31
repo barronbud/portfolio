@@ -42,14 +42,14 @@ export default function CaseStudies() {
         {
             id: "ai-operating-system",
             title: "Building an AI Operating System for Program Management",
-            subtitle: "11 Interconnected Agentic Skills, Not 11 Scripts",
+            subtitle: "17 Interconnected Agentic Skills, Not 17 Scripts",
             company: "Operational Technology (OT) SaaS",
             duration: "Ongoing",
             teamSize: "Solo build",
             challenge:
                 "Six concurrent projects. Three to five active repos. And a status update that ate one to two hours every week just to reconstruct what actually happened from GitHub, Jira, and half-remembered Slack threads. None of it was hard, exactly. It was just expensive, and expensive doesn't scale by working nights.",
             solution: [
-                "Designed 11 agentic skills as one connected system on Claude Code—not eleven standalone scripts. **/project-setup** writes the config every other skill reads",
+                "Designed 17 agentic skills as one connected system on Claude Code—not seventeen standalone scripts. **/project-setup** writes the config every other skill reads",
                 "Gave **/create-ticket** a hard rule: never fabricate a missing field. An empty acceptance-criteria section beats a padded one—the same standard I'd hold a PR against",
                 "Built **/observability-audit** to look for monitoring gaps. Included a guardrail to diff against its own last run—changed repos get a full re-audit, untouched ones carry forward at zero cost",
                 "The audit skill started inventing findings that sounded right and weren't. So I built **/validate-audit**—a second skill whose only job is catching the first one lying before anything reaches a dev team",

@@ -1,23 +1,19 @@
-import About from "@/components/about";
+import Hero from "@/components/hero";
+import FeaturedWork from "@/components/featured-work";
 import Recommendations from "@/components/recommendations";
+import HowILead from "@/components/how-i-lead";
 import ContactCTA from "@/components/contact-cta";
 
 export const dynamic = "force-dynamic";
 
 export default function Page() {
     return (
-        <section className="space-y-0">
-            <div id="about" className="mb-24">
-                <About />
-            </div>
-
-            <div id="recommendations" className="mb-24">
-                <Recommendations />
-            </div>
-
-            <div id="contact" className="mb-24">
-                <ContactCTA />
-            </div>
-        </section>
+        <div className="space-y-20 lg:space-y-28 mb-20">
+            <Hero />
+            <FeaturedWork />
+            <Recommendations />
+            <HowILead />
+            <ContactCTA />
+        </div>
     );
 }
