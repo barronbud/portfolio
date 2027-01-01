@@ -5,7 +5,8 @@ import { sortPostsByDate } from "@/lib/date-utils";
 type Metadata = {
     title: string;
     publishedAt: string;
-    summary: string;
+    summary?: string;
+    description?: string;
     image?: string;
     type: string;
     promoted?: string;
@@ -97,7 +98,8 @@ function getMDXData(dir: string): Post[] {
                 preview,
             };
         })
-        .filter((post) => post.metadata.draft !== "true");
+        // Drafts show up in local development only
+        .filter((post) => post.metadata.draft !== "true" || process.env.NODE_ENV === "development");
 }
 
 export function getBlogPosts() {

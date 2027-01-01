@@ -16,26 +16,11 @@ const inter = Inter({
 export const metadata: Metadata = {
     metadataBase: new URL(baseUrl),
     title: {
-        default: "Jeffrey Barron | Engineering Leader & Technical Executive",
+        default: "Jeffrey Barron | Engineering Manager",
         template: "%s | Jeffrey Barron",
     },
     description:
-        "Engineering Leader with 10+ years in software development and 3+ years leading remote full-stack teams. Proven track record of increasing team velocity by 50% and delivering scalable solutions using Node, React, Python, and TypeScript.",
-    openGraph: {
-        title: "Jeffrey Barron | Engineering Leader & Technical Executive",
-        description:
-            "Engineering Leader with 10+ years in software development and 3+ years leading remote full-stack teams across fin-tech, edu-tech, and e-commerce.",
-        url: baseUrl,
-        siteName: "Jeffrey Barron | Engineering Leader",
-        locale: "en_US",
-        type: "website",
-        images: [
-            {
-                url: `${baseUrl}/images/profile-pic.png`,
-                alt: "Jeffrey Barron's Profile Picture",
-            },
-        ],
-    },
+        "Engineering Leader with 10+ years in software development and 3+ years leading remote full-stack teams. Proven track record of increasing team velocity by 50% over our previous standard pace and delivering scalable solutions using Node, React, Python, and TypeScript.",
     robots: {
         index: true,
         follow: true,
@@ -51,7 +36,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" className={cn("dark text-black bg-gray-50 dark:text-white dark:bg-gray-900", inter.variable)}>
+        <html
+            lang="en"
+            data-scroll-behavior="smooth"
+            className={cn("dark text-black bg-gray-50 dark:text-white dark:bg-gray-900", inter.variable)}
+        >
             <body className="antialiased bg-gray-50 dark:bg-gray-900">
                 <Navbar />
                 <main className="max-w-7xl mx-auto px-4 lg:px-6">

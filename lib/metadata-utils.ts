@@ -19,44 +19,95 @@ export interface JsonLdSchema {
     author: {
         "@type": string;
         name: string;
+        url: string;
     };
+}
+
+const siteName = "Jeffrey Barron";
+
+function shareImage(title: string) {
+    return {
+        url: `/og?title=${encodeURIComponent(title)}`,
+        width: 1200,
+        height: 630,
+        alt: title,
+    };
+}
+
+export interface PageMetadataOptions {
+    title: string;
+    description: string;
+    path: string;
+    // Use the title as-is instead of appending the site name
+    absoluteTitle?: boolean;
+    // Text for the share image, when it should differ from the title
+    imageTitle?: string;
+}
+
+// Next merges metadata shallowly, so each page has to supply its full openGraph object
+export function generatePageMetadata({
+    title,
+    description,
+    path,
+    absoluteTitle = false,
+    imageTitle = title,
+}: PageMetadataOptions): Metadata {
+    const image = shareImage(imageTitle);
+
+    return {
+        title: absoluteTitle ? { absolute: title } : title,
+        description,
+        alternates: { canonical: path },
+        openGraph: {
+            title,
+            description,
+            type: "website",
+            siteName,
+            locale: "en_US",
+            url: path,
+            images: [image],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [image],
+        },
+    };
+}
+
+export function getPostDescription(post: Post): string {
+    return post.metadata.summary || post.metadata.description || post.preview;
 }
 
 export function generatePostMetadata({
     post,
     type,
 }: PostMetadataOptions): Metadata {
-    const {
-        title,
-        publishedAt: publishedTime,
-        summary: description,
-        image,
-    } = post.metadata;
-
-    const ogImage = image
-        ? image
-        : `${baseUrl}/og?title=${encodeURIComponent(title)}`;
+    const { title, publishedAt: publishedTime } = post.metadata;
+    const description = getPostDescription(post);
+    const path = `/${type}/${post.slug}`;
+    const image = shareImage(title);
 
     return {
         title,
         description,
+        alternates: { canonical: path },
         openGraph: {
             title,
             description,
             type: "article",
             publishedTime,
-            url: `${baseUrl}/${type}/${post.slug}`,
-            images: [
-                {
-                    url: ogImage,
-                },
-            ],
+            siteName,
+            locale: "en_US",
+            url: path,
+            images: [image],
         },
         twitter: {
             card: "summary_large_image",
             title,
             description,
-            images: [ogImage],
+            images: [image],
         },
     };
 }
@@ -71,14 +122,15 @@ export function generateJsonLdSchema({
         headline: post.metadata.title,
         datePublished: post.metadata.publishedAt,
         dateModified: post.metadata.publishedAt,
-        description: post.metadata.summary,
+        description: getPostDescription(post),
         image: post.metadata.image
             ? `${baseUrl}${post.metadata.image}`
-            : `/og?title=${encodeURIComponent(post.metadata.title)}`,
+            : `${baseUrl}${shareImage(post.metadata.title).url}`,
         url: `${baseUrl}/${type}/${post.slug}`,
         author: {
             "@type": "Person",
-            name: "My Portfolio",
+            name: "Jeffrey Barron",
+            url: baseUrl,
         },
     };
 }

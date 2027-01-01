@@ -1,6 +1,7 @@
+import { categories } from "@/app/categories";
 import { getBlogPosts, getProjectPosts } from "@/app/mdx-utils";
 
-export const baseUrl = "https://jeffreybarron.dev";
+export const baseUrl = "https://www.jeffreybarron.dev";
 
 export default async function sitemap() {
     const blogs = getBlogPosts().map((post) => ({
@@ -13,10 +14,15 @@ export default async function sitemap() {
         lastModified: post.metadata.publishedAt,
     }));
 
-    const routes = ["", "/articles"].map((route) => ({
-        url: `${baseUrl}${route}`,
-        lastModified: new Date().toISOString().split("T")[0],
-    }));
+    const routes = [
+        "",
+        "/case-studies",
+        "/results",
+        "/philosophy",
+        "/hiring",
+        "/articles",
+        ...categories.map((category) => `/articles/category/${category.slug}`),
+    ].map((route) => ({ url: `${baseUrl}${route}` }));
 
     return [...routes, ...blogs, ...projects];
 }

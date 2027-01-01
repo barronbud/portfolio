@@ -25,9 +25,9 @@ export function PostPreview({
     return (
         <div className="mb-4 md:mr-4 p-6 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
             <Link href={postUrl}>
-                <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                <h3 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
                     {post.metadata.title}
-                </h5>
+                </h3>
             </Link>
             <div className="">
                 {post.metadata.image && useImage && (

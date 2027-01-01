@@ -1,5 +1,13 @@
 import { baseUrl } from "@/app/sitemap";
 import { getBlogPosts } from "@/app/mdx-utils";
+import { getPostDescription } from "@/lib/metadata-utils";
+
+function escapeXml(text: string) {
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
 
 export async function GET() {
     const allBlogs = await getBlogPosts();
@@ -17,9 +25,9 @@ export async function GET() {
         .map(
             (post) =>
                 `<item>
-          <title>${post.metadata.title}</title>
+          <title>${escapeXml(post.metadata.title)}</title>
           <link>${baseUrl}/articles/${post.slug}</link>
-          <description>${post.metadata.summary || ""}</description>
+          <description>${escapeXml(getPostDescription(post))}</description>
           <pubDate>${new Date(
               post.metadata.publishedAt
           ).toUTCString()}</pubDate>
@@ -30,9 +38,9 @@ export async function GET() {
     const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
   <rss version="2.0">
     <channel>
-        <title>My Portfolio</title>
+        <title>Jeffrey Barron</title>
         <link>${baseUrl}</link>
-        <description>Jeffrey Barron's portfolio RSS feed</description>
+        <description>Articles on engineering leadership by Jeffrey Barron</description>
         ${itemsXml}
     </channel>
   </rss>`;

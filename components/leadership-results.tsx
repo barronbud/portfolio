@@ -13,6 +13,7 @@ export default function LeadershipResults() {
                 "Switched from Scrum to Kanban for better flow",
                 "Used API stubs so teams could work in parallel",
                 "Weekly goal-setting kept everyone aligned",
+                "Velocity measured against our previous standard pace",
             ],
             company: "Routable (YC '17)",
             timeframe: "6 months",
@@ -71,9 +72,9 @@ export default function LeadershipResults() {
     return (
         <div className="mb-16">
             <div className="text-center mb-12">
-                <h3 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
                     Real Results from Real Projects
-                </h3>
+                </h1>
                 <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
                     Here&apos;s what happened when I applied these leadership approaches to actual engineering
                     challenges
@@ -115,9 +116,9 @@ export default function LeadershipResults() {
 
                                 {/* Title & Description */}
                                 <div className="mb-6">
-                                    <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                                    <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
                                         {impact.title}
-                                    </h4>
+                                    </h2>
                                     <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
                                         {impact.description}
                                     </p>
@@ -128,9 +129,9 @@ export default function LeadershipResults() {
 
                                 {/* Details */}
                                 <div className="space-y-3">
-                                    <h5 className="text-sm font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                                    <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                                         Key Achievements
-                                    </h5>
+                                    </h3>
                                     {impact.details.map((detail, idx) => (
                                         <div key={idx} className="flex items-start gap-3">
                                             <div
@@ -149,7 +150,7 @@ export default function LeadershipResults() {
             {/* Summary Stats */}
             <div className="bg-gradient-to-r from-gray-50 to-blue-50 dark:from-gray-900 dark:to-blue-900/20 rounded-3xl p-8 border border-gray-200 dark:border-gray-700">
                 <div className="text-center mb-8">
-                    <h4 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">The Bigger Picture</h4>
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">The Bigger Picture</h2>
                     <p className="text-gray-600 dark:text-gray-400">
                         These results aren&apos;t one-offs—they represent consistent patterns across different teams and
                         challenges

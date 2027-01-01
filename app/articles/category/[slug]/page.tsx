@@ -3,11 +3,31 @@ import { PostPreview } from "@/components/post-preview";
 import { getBlogPosts } from "@/app/mdx-utils";
 import { categories, getCategory, getCategoryPosts } from "@/app/categories";
 import { notFound } from "next/navigation";
+import { generatePageMetadata } from "@/lib/metadata-utils";
 
 export async function generateStaticParams() {
     return categories.map((category) => ({
         slug: category.slug,
     }));
+}
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ slug: string }>;
+}) {
+    const { slug } = await params;
+    const category = getCategory(slug);
+
+    if (!category) {
+        return;
+    }
+
+    return generatePageMetadata({
+        title: `${category.name} Articles`,
+        description: category.description,
+        path: `/articles/category/${category.slug}`,
+    });
 }
 
 export default async function CategoryPage({

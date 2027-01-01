@@ -1,14 +1,15 @@
-import { Metadata } from "next";
 import { getBlogPosts } from "@/app/mdx-utils";
 import { CategorySubnav } from "@/components/navigation/category-subnav";
 import { categories, getCategoryPosts } from "@/app/categories";
 import { PostPreview } from "@/components/post-preview";
+import { generatePageMetadata } from "@/lib/metadata-utils";
 
-export const metadata: Metadata = {
+export const metadata = generatePageMetadata({
     title: "Articles",
     description:
         "Engineering leadership insights and proven strategies for building high-velocity teams.",
-};
+    path: "/articles",
+});
 
 export default function Page() {
     const posts = getBlogPosts();
