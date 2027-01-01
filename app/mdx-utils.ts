@@ -98,7 +98,8 @@ function getMDXData(dir: string): Post[] {
                 preview,
             };
         })
-        .filter((post) => post.metadata.draft !== "true");
+        // Drafts show up in local development only
+        .filter((post) => post.metadata.draft !== "true" || process.env.NODE_ENV === "development");
 }
 
 export function getBlogPosts() {
